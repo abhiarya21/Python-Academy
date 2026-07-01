@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: python-academy
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # Paste your free Neon (https://neon.tech) Postgres connection string here
+      # after creating the project - no credit card required for Neon's free tier.
+      - key: DATABASE_URL
+        sync: false
